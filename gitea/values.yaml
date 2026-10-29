@@ -1,0 +1,86 @@
+replicaCount: 1
+
+image:
+  rootless: true
+  pullPolicy: IfNotPresent
+
+service:
+  http:
+    type: ClusterIP
+    port: 3000
+  ssh:
+    type: ClusterIP
+    port: 22
+
+# Gateway API instead of Ingress
+ingress:
+  enabled: false
+
+gatewayAPI:
+  enabled: true
+  core:
+    httpRoute:
+      enabled: true
+      tls: true
+      parentRefs:
+        - name: gitea-gw
+          namespace: gitea
+          sectionName: https
+      hostnames:
+        - gitea.kube.local
+
+persistence:
+  enabled: true
+  create: true
+  mount: true
+  claimName: gitea-shared-storage
+  size: 10Gi
+  accessModes:
+    - ReadWriteOnce
+  storageClass: longhorn
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: "1"
+    memory: 1Gi
+
+gitea:
+  admin:
+    existingSecret: gitea-admin-secret
+    username: gitea_admin
+    email: gitea@local.domain
+    passwordMode: initialOnlyRequireReset
+
+  config:
+    server:
+      SSH_PORT: 22
+      SSH_LISTEN_PORT: 2222
+
+valkey-cluster:
+  enabled: false
+
+valkey:
+  enabled: false
+
+postgresql-ha:
+  enabled: false
+
+postgresql:
+  enabled: true
+  global:
+    postgresql:
+      auth:
+        username: gitea
+        database: gitea
+        password: kirigaya_kazut0
+  primary:
+    persistence:
+      enabled: true
+      storageClass: longhorn
+      size: 10Gi
+
+test:
+  enabled: false

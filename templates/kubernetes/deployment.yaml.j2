@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ resource_name }}
+  namespace: {{ namespace }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ resource_name }}
+  template:
+    metadata:
+      labels:
+        app: {{ resource_name }}
+    spec:
+      containers:
+        - name: {{ resource_name }}
+          image: {{ image_repository }}@{{ image_digest }}
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: {{ port }}

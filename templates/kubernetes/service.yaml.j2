@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ resource_name }}
+  namespace: {{ namespace }}
+spec:
+  type: ClusterIP
+  selector:
+    app: {{ resource_name }}
+  ports:
+    - port: 80
+      targetPort: {{ port }}
