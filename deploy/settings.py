@@ -121,6 +121,8 @@ REST_FRAMEWORK = {
 JWT_PUBLIC_KEY_PATH = env("JWT_PUBLIC_KEY_PATH", default="")
 JWT_ALGORITHM = "RS256"
 JWT_USER_ID_CLAIM = env("JWT_USER_ID_CLAIM", default="user_id")
+JWT_ISSUER = env("JWT_ISSUER", default="auth-service")
+JWT_AUDIENCE = env("JWT_AUDIENCE", default="infraops")
 
 JWT_PUBLIC_KEY = ""
 if JWT_PUBLIC_KEY_PATH:
@@ -148,3 +150,22 @@ GATEWAY_NAME = env("GATEWAY_NAME", default="traefik-gateway")
 GATEWAY_NAMESPACE = env("GATEWAY_NAMESPACE", default="traefik")
 
 MANIFEST_TEMPLATES_DIR = BASE_DIR / "templates" / "kubernetes"
+
+# --------------------------------------------------------------------------
+# Application Service (synchronous HTTP lookup of the user's env vars)
+# --------------------------------------------------------------------------
+APP_SERVICE_URL = env("APP_SERVICE_URL", default="")
+APP_SERVICE_TOKEN = env("APP_SERVICE_TOKEN", default="")
+
+# --------------------------------------------------------------------------
+# Deployments created from Build Service messages
+# --------------------------------------------------------------------------
+DEFAULT_ENVIRONMENT = env("DEFAULT_ENVIRONMENT", default="dev")
+
+# --------------------------------------------------------------------------
+# Celery (consumer only; no result backend)
+# --------------------------------------------------------------------------
+CELERY_BROKER_URL = env("CELERY_BROKER_URL", default="redis://localhost:6379/0")
+CELERY_TASK_DEFAULT_QUEUE = "deployment"
+CELERY_ACCEPT_CONTENT = ["json"]
+CELERY_TASK_SERIALIZER = "json"

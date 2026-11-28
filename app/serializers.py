@@ -43,6 +43,19 @@ class ArtifactSerializer(serializers.ModelSerializer):
         read_only_fields = ["id", "owner_id", "created_at"]
 
 
+class InternalArtifactSerializer(ArtifactSerializer):
+    """Validates the payload of the Build Service's `deployments.deploy_image` message.
+
+    Same field rules as ArtifactSerializer, but owner_id is writable because there
+    is no JWT on a Celery message: ownership comes from the Build Service payload.
+    """
+
+    owner_id = serializers.IntegerField(min_value=1)
+
+    class Meta(ArtifactSerializer.Meta):
+        read_only_fields = ["id", "created_at"]
+
+
 class DeploymentCreateSerializer(serializers.Serializer):
     application_id = serializers.IntegerField(min_value=1)
     environment = serializers.ChoiceField(choices=Environment.choices)

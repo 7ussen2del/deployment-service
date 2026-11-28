@@ -41,10 +41,15 @@ class JWTAuthentication(BaseAuthentication):
                 token,
                 settings.JWT_PUBLIC_KEY,
                 algorithms=[settings.JWT_ALGORITHM],
-                options={"require": ["exp"]},
+                issuer=settings.JWT_ISSUER,
+                audience=settings.JWT_AUDIENCE,
+                options={"require": ["exp", "iss", "aud"]},
             )
         except (UnicodeDecodeError, jwt.PyJWTError):
             raise AuthenticationFailed("Invalid or expired token.")
+
+        if payload.get("token_type") != "access":
+            raise AuthenticationFailed("Invalid token type.")
 
         raw_user_id = payload.get(settings.JWT_USER_ID_CLAIM)
         try:

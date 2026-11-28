@@ -8,4 +8,5 @@ urlpatterns = [
     path("deployments/", views.DeploymentListCreateView.as_view()),
     path("deployments/<int:pk>/", views.DeploymentDetailView.as_view()),
     path("deployments/<int:pk>/revisions/", views.DeploymentRevisionListView.as_view()),
+    path("deployments/<int:pk>/redeploy/", views.DeploymentRedeployView.as_view()),
 ]

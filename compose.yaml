@@ -11,6 +11,21 @@ services:
       pos-deploy:
         condition: service_healthy
 
+  deploy-worker:
+    build: .
+    image: 3omar0/deploy-back:v1.0.0
+    command: ["celery", "-A", "deploy", "worker", "-Q", "deployment", "-l", "info"]
+    env_file:
+      - .env.dev
+    depends_on:
+      redis:
+        condition: service_started
+      pos-deploy:
+        condition: service_healthy
+
+  redis:
+    image: redis:7-alpine
+
   frontend:
     build: front-test/
     image: 3omar0/deploy-front:v1.0.0

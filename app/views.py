@@ -132,3 +132,34 @@ class DeploymentRevisionListView(APIView):
             "-created_at", "-id"
         )
         return Response(DeploymentRevisionSerializer(revisions, many=True).data)
+
+
+class DeploymentRedeployView(APIView):
+    """Re-render and push the manifests of the current artifact, e.g. after the
+    user changed env vars in the Application Service (no new build needed)."""
+
+    permission_classes = [IsAuthenticated, IsOwner]
+
+    def post(self, request, pk):
+        deployment = get_object_or_404(Deployment, pk=pk)
+        self.check_object_permissions(request, deployment)
+
+        try:
+            deployment = services.deploy_artifact(
+                user_id=request.user.user_id,
+                application_id=deployment.application_id,
+                environment=deployment.environment,
+                artifact_id=deployment.artifact_id,
+            )
+        except (services.ArtifactNotFound, services.ApplicationMismatch) as exc:
+            return Response({"artifact_id": [str(exc)]}, status=status.HTTP_400_BAD_REQUEST)
+        except services.NotOwner as exc:
+            return Response({"detail": str(exc)}, status=status.HTTP_403_FORBIDDEN)
+
+        deployment = Deployment.objects.select_related("artifact").get(pk=deployment.pk)
+        body = DeploymentSerializer(deployment).data
+
+        if deployment.status == DeploymentStatus.SYNCING:
+            return Response(body, status=status.HTTP_202_ACCEPTED)
+        # Env var lookup or GitOps update failed: do not report SYNCING.
+        return Response(body, status=status.HTTP_502_BAD_GATEWAY)

@@ -12,6 +12,8 @@ spec:
     metadata:
       labels:
         app: {{ resource_name }}
+      annotations:
+        env-checksum: "{{ env_checksum }}"
     spec:
       containers:
         - name: {{ resource_name }}
@@ -19,3 +21,9 @@ spec:
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: {{ port }}
+          env:
+            - name: PORT
+              value: "{{ port }}"
+          envFrom:
+            - secretRef:
+                name: {{ resource_name }}-env
