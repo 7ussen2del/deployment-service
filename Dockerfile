@@ -1,5 +1,7 @@
 FROM python:3.11.15-alpine3.22
 
+RUN apk add --no-cache git
+
 WORKDIR /app
 
 COPY requirements.txt .

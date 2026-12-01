@@ -98,7 +98,7 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 # CORS
 # --------------------------------------------------------------------------
 CORS_ALLOWED_ORIGINS = env.list("CORS_ALLOWED_ORIGINS", default=[])
-CORS_ALLOW_ALL_ORIGINS = DEBUG
+CORS_ALLOW_ALL_ORIGINS = True
 
 # --------------------------------------------------------------------------
 # Django REST Framework
