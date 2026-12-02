@@ -50,12 +50,13 @@ def _redact(text: str) -> str:
     return text.strip()[:500]
 
 
-def _run(args: list, cwd: str = None) -> str:
+def _run(args: list, cwd: str | None = None) -> str:
     try:
         result = subprocess.run(
             ["git", *args],
             cwd=cwd,
             env=_git_env(),
+            check=False,
             capture_output=True,
             text=True,
             timeout=settings.GIT_TIMEOUT_SECONDS,

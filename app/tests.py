@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from unittest.mock import MagicMock, patch
 
 import jwt
@@ -38,7 +38,7 @@ def make_token(user_id, **overrides):
         "iss": JWT_ISSUER,
         "aud": JWT_AUDIENCE,
         "token_type": "access",
-        "exp": datetime.now(timezone.utc) + timedelta(hours=1),
+        "exp": datetime.now(UTC) + timedelta(hours=1),
     }
     payload.update(overrides)
     # A claim set to None is removed, to test tokens that lack it.
