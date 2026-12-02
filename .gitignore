@@ -221,3 +221,4 @@ __marimo__/
 secrets
 .env.dev
 front-test
+*.pem
