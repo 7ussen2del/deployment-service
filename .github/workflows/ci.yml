@@ -24,6 +24,7 @@ jobs:
           pip install ruff
           ruff check . --exclude "*/migrations/*" --ignore RUF012,SIM117,PLW1510
   run-ci:
+    needs: lint
     uses: 7ussen2del/GitOps-Deploy/.github/workflows/ci-template.yml@main
     with:
       service_name: "deployment-service"
