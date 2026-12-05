@@ -31,6 +31,6 @@ jobs:
     uses: 7ussen2del/GitOps-Deploy/.github/workflows/ci-template.yml@main
     with:
       service_name: "deployment-service"
-      image_repo: "deployment-service" 
+      image_repo: "deploy-service" 
       aws_region: "us-east-1"
     secrets: inherit
