@@ -1,4 +1,4 @@
-name: Auth Service CI
+name: Deploy Service CI
 
 on:
   push:
