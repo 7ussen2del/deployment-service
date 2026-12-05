@@ -1,0 +1,7 @@
+title = "DevyOpsy Gitleaks Configuration"
+
+[allowlist]
+description = "Known non-secret provider reference in README example"
+fingerprints = [
+  "163b795a4a2e19ceadbdd0ec91d642383bdccdad:README (1).md:generic-api-key:894"
+]
