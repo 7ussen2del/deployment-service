@@ -5,8 +5,9 @@ metadata:
   namespace: {{ namespace }}
 spec:
   parentRefs:
-    - name: {{ gateway_name }}
-      namespace: {{ gateway_namespace }}
+    - name: devyopsy-gateway
+      namespace: app
+      sectionName: https
   hostnames:
     - "{{ host }}"
   rules:
