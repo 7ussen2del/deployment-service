@@ -1,4 +1,4 @@
-# Deployment Service (v1)
+# Deployment Service (v1) #
 
 A Django + Django REST Framework service that takes an **already-built container image** (an *artifact*), renders Kubernetes manifests for it with Jinja2, and **commits them to a GitOps repository hosted on Gitea**. Argo CD (configured outside this service) watches that repository and applies the manifests to the cluster.
 
